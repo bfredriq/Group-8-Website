@@ -12,7 +12,7 @@
   html { scroll-behavior: smooth; }
   body { margin: 0; font-family: system-ui, "Segoe UI", Arial, sans-serif; background: #f7f4ec; }
 
-  /* top bar: jump links, stays visible while scrolling */
+ 
   #nav {
     position: sticky; top: 0; z-index: 100; display: flex; flex-wrap: wrap; gap: .4rem; align-items: center;
     padding: .6rem .8rem; background: #eef2ea; border-bottom: 2px solid #c9a24a;
@@ -28,7 +28,7 @@
   .page { scroll-margin-top: 4.5rem; }
   iframe.page { display: block; width: 100%; border: 0; background: #fff; overflow: hidden; }
 
-  /* ---------- page 1: cover ---------- */
+
   #p1 {
     min-height: calc(100vh - 3.5rem); display: flex; align-items: center; justify-content: center; text-align: center;
     padding: 2rem 1rem; color: #3b3a36;
@@ -77,7 +77,7 @@
   var frames = [];
   var links = [];
 
-  /* build nav links + one iframe per page (pages 2-7) */
+ 
   LABELS.forEach(function (label, i) {
     var a = document.createElement("a");
     a.href = "#p" + (i + 1);
@@ -97,13 +97,13 @@
     frames.push(f);
   });
 
-  /* make each iframe exactly as tall as the page inside it, so the whole site scrolls as one */
+ 
   function fit(f) {
     try {
       var doc = f.contentDocument;
       if (!doc || !doc.documentElement) return;
       var y = window.scrollY;
-      f.style.height = "1px";                       // let the page report its real height
+      f.style.height = "1px";                     
       var h = Math.max(doc.documentElement.scrollHeight, doc.body ? doc.body.scrollHeight : 0);
       f.style.height = h + "px";
       window.scrollTo(0, y);
@@ -128,7 +128,7 @@
   });
 
   window.addEventListener("resize", fitAll);
-  /* catch late layout changes (web fonts, scripts that build content) when a page grows */
+ 
   setInterval(function () {
     frames.forEach(function (f) {
       try {
@@ -139,7 +139,7 @@
     });
   }, 500);
 
-  /* highlight the page currently on screen */
+
   var sections = [document.getElementById("p1")].concat(frames);
   function mark() {
     var line = window.innerHeight * 0.35, cur = 0;
